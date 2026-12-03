@@ -184,6 +184,7 @@
     /* ── Hero ── */
     .hero { padding: clamp(56px, 9vw, 104px) 0 0; }
     .dot {
+      position: relative;
       width: 6px; height: 6px; border-radius: 50%;
       background: var(--live); flex-shrink: 0;
     }
@@ -311,6 +312,18 @@
       color: var(--accent);
       font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
       white-space: nowrap;
+    }
+    .status .dot::after {
+      content: "";
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      background: var(--live);
+      animation: dot-pulse 2.8s var(--ease) infinite;
+    }
+    @keyframes dot-pulse {
+      0%   { transform: scale(1);   opacity: 0.45; }
+      60%  { transform: scale(2.4); opacity: 0; }
+      100% { transform: scale(2.4); opacity: 0; }
     }
 
     .product-name {
@@ -543,6 +556,7 @@
       .reveal { opacity: 1; transform: none; transition: none; }
       .products .reveal { transition-delay: 0s; }
       .rise { animation: none; }
+      .status .dot::after { animation: none; opacity: 0; }
       * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
@@ -631,7 +645,7 @@
           <!-- BudgetingReady -->
           <article class="product reveal">
             <div class="product-top">
-              <span class="monogram monogram-emoji" aria-hidden="true">BR</span>
+              <span class="monogram monogram-emoji" aria-hidden="true">💰</span>
               <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="product-name">BudgetingReady</h3>
@@ -676,7 +690,7 @@
           <!-- Sports Arena Booking -->
           <article class="product reveal">
             <div class="product-top">
-              <span class="monogram" aria-hidden="true">IB</span>
+              <span class="monogram" aria-hidden="true">SA</span>
               <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
             </div>
             <h3 class="product-name">Sports Arena Booking</h3>
