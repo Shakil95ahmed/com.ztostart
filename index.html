@@ -3,732 +3,828 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f9f5ee" />
+  <title>ztostart — Build What Matters</title>
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <link rel="apple-touch-icon" href="favicon.jpg" />
-  <title>ztostart — Build What Matters</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N5CBX4JR');</script>
-<!-- End Google Tag Manager -->
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SJGKMC1W95"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  gtag('config', 'G-SJGKMC1W95');
-</script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-N5CBX4JR');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SJGKMC1W95"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SJGKMC1W95');
+  </script>
+
   <style>
+    /* ─────────────────────────────
+       Design tokens
+       Palette: sampled from the ZtoStart logo — warm paper, navy ink, sage-pine accent
+       Radii: 8 (controls) · 14 (cards) · 999 (status chips)
+       ───────────────────────────── */
     :root {
-      --bg-base:    #13151f;
-      --bg-card:    #1c1f30;
-      --bg-card2:   #222640;
-      --accent-green: #00e5a0;
-      --accent-blue:  #4d9fff;
-      --accent-orange:#ff7b3a;
-      --accent-red:   #ff4d4d;
-      --text-primary: #f0f2ff;
-      --text-muted:   #8b90b8;
-      --border:       #2a2f4a;
+      --paper:        #f9f5ee;
+      --surface:      #fffdf9;
+      --ink:          #0f2346;
+      --ink-soft:     #22375c;
+      --muted:        #5a6a80;
+      --line:         #e2dcd1;
+      --line-strong:  #c9c2b4;
+      --accent:       #2e6266;
+      --accent-hover: #234e52;
+      --accent-soft:  #e4edeb;
+      --live:         #4f7f6f;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+
+      --wrap: 1120px;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 16px;
       line-height: 1.6;
-      overflow-x: hidden;
+      padding-top: 68px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg-base); }
-    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::selection { background: var(--accent); color: #fff; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .skip-link {
+      position: absolute; left: -9999px; top: 0;
+      background: var(--ink); color: var(--paper);
+      padding: 10px 16px; z-index: 200;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
 
     /* ── Nav ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(19, 21, 31, 0.85);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      height: 64px;
-      display: flex; align-items: center; justify-content: space-between;
+    .site-nav {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: 68px;
+      background: rgba(249, 245, 238, 0.88);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em;
+    .nav-inner {
+      height: 100%; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
     }
-    .nav-logo .diamond {
-      width: 20px; height: 20px;
-      background: var(--accent-green);
-      transform: rotate(45deg);
-      border-radius: 3px;
-      flex-shrink: 0;
+    .brand {
+      display: inline-flex; align-items: center;
+      text-decoration: none;
     }
-    .nav-logo span { color: var(--text-primary); }
-
+    .brand-logo { display: block; height: 34px; width: auto; }
     .nav-links {
-      display: flex; align-items: center; gap: 2rem; list-style: none;
+      display: flex; align-items: center; gap: 28px;
+      list-style: none;
     }
     .nav-links a {
-      color: var(--text-muted); text-decoration: none;
-      font-size: 0.875rem; font-weight: 500;
-      transition: color 0.2s;
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      transition: color 0.18s ease;
     }
-    .nav-links a:hover { color: var(--text-primary); }
-
-    .btn-nav {
-      background: var(--accent-green);
-      color: #13151f !important;
-      padding: 0.45rem 1.1rem;
-      border-radius: 8px;
-      font-weight: 600 !important;
-      font-size: 0.85rem !important;
-      transition: opacity 0.2s !important;
+    .nav-links a:hover,
+    .nav-links a[aria-current="true"] { color: var(--ink); }
+    .nav-links a.nav-cta {
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 16px;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
-    .btn-nav:hover { opacity: 0.85; }
-
-    /* ── Hamburger ── */
-    .hamburger {
-      display: none; flex-direction: column; gap: 5px; cursor: pointer;
-      background: none; border: none; padding: 4px;
-    }
-    .hamburger span {
-      display: block; width: 22px; height: 2px;
-      background: var(--text-primary); border-radius: 2px;
-      transition: all 0.3s;
+    .nav-links a.nav-cta:hover {
+      border-color: var(--ink);
+      background: rgba(15, 35, 70, 0.04);
     }
 
-    /* ── Mobile menu ── */
+    .menu-btn {
+      display: none;
+      width: 40px; height: 40px;
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 6px;
+      background: none; border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm); cursor: pointer;
+    }
+    .menu-btn span {
+      display: block; width: 16px; height: 1.5px;
+      background: var(--ink); border-radius: 1px;
+      transition: transform 0.2s ease;
+    }
+    .menu-btn[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:last-child  { transform: translateY(-3.75px) rotate(-45deg); }
+
     .mobile-menu {
-      display: none; position: fixed; top: 64px; left: 0; right: 0;
-      background: var(--bg-card); border-bottom: 1px solid var(--border);
-      padding: 1.5rem 2rem; z-index: 99; flex-direction: column; gap: 1.25rem;
+      display: none;
+      position: fixed; top: 68px; left: 0; right: 0; z-index: 90;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 24px 24px;
+      flex-direction: column;
     }
-    .mobile-menu.open { display: flex; }
+    .mobile-menu.open { display: flex; animation: menu-in 0.22s var(--ease); }
     .mobile-menu a {
-      color: var(--text-muted); text-decoration: none;
-      font-size: 1rem; font-weight: 500; transition: color 0.2s;
+      padding: 14px 0;
+      font-size: 1rem; text-decoration: none; color: var(--ink);
+      border-bottom: 1px solid var(--line);
     }
-    .mobile-menu a:hover { color: var(--text-primary); }
+    .mobile-menu a:last-child { border-bottom: none; }
 
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
+    /* ── Motion ── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes menu-in {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: none; }
+    }
+    .rise { animation: rise 0.55s var(--ease) both; }
+    .rise-1 { animation-delay: 0.06s; }
+    .rise-2 { animation-delay: 0.12s; }
+    .rise-3 { animation-delay: 0.18s; }
+
+    /* ── Hero ── */
+    .hero { padding: clamp(56px, 9vw, 104px) 0 0; }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--live); flex-shrink: 0;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6.4vw, 4.5rem);
+      line-height: 1.03;
+      letter-spacing: -0.038em;
+      font-weight: 600;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin-top: 24px;
+      max-width: 56ch;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 22px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn:active { transform: translateY(1px); }
+    .btn svg { flex-shrink: 0; }
+
+    .stats {
+      margin-top: clamp(56px, 8vw, 88px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .stat {
+      padding: 26px 0;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .stat + .stat { border-left: 1px solid var(--line); padding-left: 32px; }
+    .stat-num {
+      font-size: 1.9rem; font-weight: 600; line-height: 1.1;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 0.74rem; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
     }
 
     /* ── Sections ── */
-    section { padding: 6rem 2rem; max-width: 1100px; margin: 0 auto; }
-
-    /* ── Hero ── */
-    #hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: flex-start;
-      padding-top: 64px;
-      max-width: 1100px; margin: 0 auto;
+    .section { padding: clamp(64px, 9vw, 104px) 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 40px;
     }
-
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(0, 229, 160, 0.1);
-      border: 1px solid rgba(0, 229, 160, 0.25);
-      color: var(--accent-green);
-      padding: 0.35rem 1rem; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em;
-      text-transform: uppercase; margin-bottom: 1.75rem;
-    }
-    .hero-badge .dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent-green);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%,100%{ opacity:1; } 50%{ opacity:0.4; }
-    }
-
-    .hero-title {
-      font-size: clamp(2.6rem, 6vw, 4.2rem);
-      font-weight: 800; line-height: 1.1; letter-spacing: -0.03em;
-      max-width: 700px; margin-bottom: 1.5rem;
-    }
-    .hero-title .highlight { color: var(--accent-green); }
-
-    .hero-sub {
-      color: var(--text-muted); font-size: clamp(1rem, 2vw, 1.125rem);
-      max-width: 520px; margin-bottom: 2.5rem; line-height: 1.7;
-    }
-
-    .hero-cta {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--accent-green);
-      color: #13151f;
-      border: none; cursor: pointer;
-      padding: 0.85rem 2rem; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      padding: 0.85rem 2rem; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 600;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .btn-secondary:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
-
-    .hero-stats {
-      display: flex; gap: 2.5rem; margin-top: 4rem; flex-wrap: wrap;
-    }
-    .stat-item { display: flex; flex-direction: column; gap: 4px; }
-    .stat-num {
-      font-size: 1.75rem; font-weight: 800; color: var(--accent-green);
-      letter-spacing: -0.02em;
-    }
-    .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    /* ── Section title ── */
     .section-label {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--accent-green);
-      margin-bottom: 0.75rem;
+      font-size: 0.74rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
     }
     .section-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      font-weight: 800; line-height: 1.15; letter-spacing: -0.025em;
-      margin-bottom: 1rem;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      text-wrap: balance;
     }
     .section-sub {
-      color: var(--text-muted); max-width: 480px; font-size: 1rem; line-height: 1.7;
-      margin-bottom: 3rem;
+      font-size: 0.95rem; line-height: 1.65;
+      color: var(--muted);
+      max-width: 42ch;
+      padding-bottom: 6px;
     }
 
-    /* ── Cards ── */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.75rem;
-      transition: border-color 0.25s, transform 0.25s;
-    }
-    .card:hover {
-      border-color: rgba(0, 229, 160, 0.3);
-      transform: translateY(-3px);
-    }
-
-    /* ── Products grid ── */
-    .products-grid {
+    /* ── Products ── */
+    .products {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
+    .product {
+      display: flex; flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease), box-shadow 0.2s ease;
+    }
+    .product:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 35, 70, 0.05);
+    }
+    .product-soon:hover { transform: none; box-shadow: none; }
 
-    .product-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      transition: border-color 0.25s, transform 0.25s;
-      display: flex; flex-direction: column; gap: 1rem;
-      position: relative; overflow: hidden;
+    .product-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px;
     }
-    .product-card::before {
-      content: ''; position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-      background: var(--accent-color, var(--accent-green));
-      border-radius: 16px 16px 0 0;
+    .monogram {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.05em;
     }
-    .product-card:hover {
-      border-color: rgba(0, 229, 160, 0.3);
-      transform: translateY(-4px);
-    }
-
-    .product-icon {
-      width: 48px; height: 48px; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem;
+    .monogram-emoji { font-size: 1.15rem; letter-spacing: 0; }
+    .status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .product-name {
-      font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em;
+      font-size: 1.12rem; font-weight: 600;
+      letter-spacing: -0.012em; line-height: 1.3;
+    }
+    .product-kind {
+      margin-top: 3px;
+      font-size: 0.7rem; letter-spacing: 0.09em;
+      text-transform: uppercase; color: var(--muted);
     }
     .product-desc {
-      color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;
+      margin: 14px 0 20px;
+      font-size: 0.89rem; line-height: 1.65;
+      color: var(--muted);
     }
-    .product-tag {
-      display: inline-flex; align-items: center;
-      padding: 0.25rem 0.75rem; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
-      background: rgba(0, 229, 160, 0.1);
-      color: var(--accent-green);
-      border: 1px solid rgba(0, 229, 160, 0.2);
-      width: fit-content;
+    .product > .product-more { align-self: flex-start; margin-bottom: 20px; }
+    .product-foot {
       margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px;
     }
+    .product-meta { font-size: 0.76rem; color: var(--muted); }
+    .product-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; }
     .product-link {
       display: inline-flex; align-items: center; gap: 6px;
-      color: var(--accent-blue); text-decoration: none;
+      color: var(--accent);
       font-size: 0.85rem; font-weight: 600;
-      transition: gap 0.2s;
+      text-decoration: none;
     }
-    .product-link:hover { gap: 10px; }
+    .product-link svg { transition: transform 0.18s ease; }
+    .product-link:hover svg { transform: translateX(3px); }
     .product-more {
-      margin-left: auto;
-      font-size: 0.75rem; color: var(--text-muted);
+      font-size: 0.78rem; color: var(--muted);
       text-decoration: underline; text-underline-offset: 3px;
-      transition: color 0.2s;
+      text-decoration-thickness: 1px;
+      transition: color 0.18s ease;
     }
-    .product-more:hover { color: var(--accent-green); }
+    .product-more:hover { color: var(--ink); }
 
-    /* ── Features grid ── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.25rem;
+    /* Coming-soon card: blurred skeleton with a readable label */
+    .product-soon {
+      grid-column: 1 / -1;
+      position: relative;
+      min-height: 148px;
+      display: grid; place-items: center;
+      overflow: hidden;
+      background: transparent;
+      border-style: dashed;
+      border-color: var(--line-strong);
     }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature-card:hover {
-      border-color: rgba(77, 159, 255, 0.35);
-      transform: translateY(-2px);
-    }
-
-    .feature-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; margin-bottom: 1rem;
-    }
-    .feature-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.55; }
-
-    /* ── Donate button ── */
-    .btn-donate {
-      background: var(--accent-orange);
-      color: #fff;
-      border: none; cursor: pointer;
-      padding: 0.85rem 2rem; border-radius: 10px;
-      font-size: 0.95rem; font-weight: 700;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-      transition: opacity 0.2s, transform 0.2s;
-    }
-    .btn-donate:hover { opacity: 0.88; transform: translateY(-1px); }
-
-    /* ── Values row ── */
-    .values-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
-    }
-
-    .value-card {
-      background: var(--bg-card2);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .value-card:hover { border-color: rgba(77,159,255,0.3); transform: translateY(-2px); }
-    .value-num {
-      font-size: 2rem; font-weight: 800; line-height: 1;
-      letter-spacing: -0.03em; margin-bottom: 0.4rem;
-    }
-    .value-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.3rem; }
-    .value-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
-
-    /* ── Contact / CTA ── */
-    .cta-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 3.5rem;
-      text-align: center;
-      position: relative; overflow: hidden;
-    }
-    .cta-box::before {
-      content: '';
-      position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
-      width: 300px; height: 300px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,229,160,0.08) 0%, transparent 70%);
+    .product-soon:hover { border-color: var(--line-strong); }
+    .soon-art {
+      position: absolute; inset: 28px;
+      display: flex; flex-direction: column; gap: 12px;
+      filter: blur(6px);
+      opacity: 0.45;
       pointer-events: none;
     }
-    .cta-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 0.75rem; }
-    .cta-sub { color: var(--text-muted); margin-bottom: 2rem; font-size: 1rem; }
+    .soon-art span {
+      display: block; height: 12px; border-radius: 4px;
+      background: var(--line-strong);
+    }
+    .soon-art span:nth-child(1) { width: 34%; height: 34px; border-radius: var(--radius-sm); }
+    .soon-art span:nth-child(2) { width: 62%; }
+    .soon-art span:nth-child(3) { width: 88%; }
+    .soon-art span:nth-child(4) { width: 46%; }
+    .soon-label {
+      position: relative;
+      font-size: 0.88rem; font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(32px, 6vw, 64px);
+      align-items: start;
+    }
+    .contact-copy h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.032em;
+      font-weight: 600;
+      text-wrap: balance;
+    }
+    .contact-copy .accent { color: var(--accent); }
+    .contact-copy p {
+      margin-top: 18px;
+      font-size: 0.98rem; line-height: 1.7;
+      color: var(--muted);
+      max-width: 40ch;
+    }
+    .contact-email {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--line-strong);
+      text-underline-offset: 4px;
+      transition: text-decoration-color 0.18s ease, color 0.18s ease;
+    }
+    .contact-email:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
     .contact-form {
-      display: flex; flex-direction: column; gap: 1rem;
-      max-width: 480px; margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      display: flex; flex-direction: column; gap: 16px;
     }
-    .form-input {
-      background: var(--bg-base);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      padding: 0.85rem 1.1rem;
-      border-radius: 10px; font-size: 0.9rem;
-      outline: none; width: 100%;
-      transition: border-color 0.2s;
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label {
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.04em; color: var(--ink-soft);
     }
-    .form-input:focus { border-color: var(--accent-green); }
-    .form-input::placeholder { color: var(--text-muted); }
-    textarea.form-input { resize: none; height: 110px; }
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit; font-size: 0.92rem;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: var(--muted); }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .field textarea { resize: vertical; min-height: 118px; }
+    .contact-form .btn { width: 100%; margin-top: 4px; }
 
     /* ── Footer ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 1rem;
-      max-width: 1100px; margin: 0 auto;
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 40px 0 28px;
     }
-    .footer-logo { display: flex; align-items: center; gap: 10px; }
-    .footer-logo .diamond {
-      width: 16px; height: 16px;
-      background: var(--accent-green);
-      transform: rotate(45deg); border-radius: 2px;
+    .footer-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px 32px;
     }
-    .footer-text { font-size: 0.8rem; color: var(--text-muted); }
-    .footer-links { display: flex; gap: 1.5rem; }
-    .footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--accent-green); }
-    .footer-links a.social-link { display: inline-flex; align-items: center; }
-    .footer-links a.social-link svg { display: block; }
+    .footer-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .footer-logo { display: block; height: 26px; width: auto; }
+    .footer-tag { font-size: 0.82rem; color: var(--muted); }
+    .footer-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+    }
+    .footer-links { display: flex; align-items: center; gap: 22px; }
+    .footer-links a {
+      font-size: 0.82rem; color: var(--muted); text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .footer-links a:hover { color: var(--ink); }
+    .social-link {
+      width: 34px; height: 34px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+    .social-link:hover { color: var(--ink); border-color: var(--ink); }
+    .footer-legal {
+      font-size: 0.76rem; color: var(--muted);
+    }
 
-    /* ── Divider ── */
-    .divider {
-      border: none; border-top: 1px solid var(--border);
-      margin: 0; max-width: 1100px; margin: 0 auto;
+    /* ── Reveal (scroll) ── */
+    .reveal {
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     }
-
-    /* ── Glow dots bg ── */
-    .glow-dot {
-      position: absolute; border-radius: 50%;
-      background: radial-gradient(circle, rgba(0,229,160,0.12), transparent 70%);
-      pointer-events: none;
-    }
-
-    /* ── Animations ── */
-    .fade-in {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .products .reveal:nth-child(2) { transition-delay: 0.07s; }
+    .products .reveal:nth-child(3) { transition-delay: 0.14s; }
+    .products .reveal:nth-child(4) { transition-delay: 0.21s; }
 
     /* ── Toast ── */
     #toast {
-      position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(40px);
-      background: var(--bg-card); border: 1px solid var(--accent-green);
-      color: var(--text-primary); padding: 0.85rem 1.75rem;
-      border-radius: 10px; font-size: 0.9rem; font-weight: 600;
-      opacity: 0; transition: all 0.35s; z-index: 999;
+      position: fixed; left: 50%; bottom: 28px; z-index: 300;
+      transform: translate(-50%, 12px);
+      background: var(--ink); color: var(--paper);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-size: 0.85rem; font-weight: 500;
+      box-shadow: 0 10px 30px rgba(15, 35, 70, 0.18);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease);
       white-space: nowrap;
     }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* ── Responsive ── */
-    @media (max-width: 640px) {
-      section { padding: 4rem 1.25rem; }
-      .cta-box { padding: 2rem 1.25rem; }
-      .hero-stats { gap: 1.5rem; }
-      footer { flex-direction: column; text-align: center; }
-      .footer-links { justify-content: center; }
+    @media (max-width: 899px) {
+      .product-soon { grid-column: auto; min-height: 100%; }
+    }
+
+    @media (max-width: 860px) {
+      .section-head { grid-template-columns: 1fr; align-items: start; gap: 14px; }
+      .section-sub { max-width: 52ch; }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      body { padding-top: 64px; }
+      .site-nav { height: 64px; }
+      .mobile-menu { top: 64px; }
+      .nav-links { display: none; }
+      .menu-btn { display: flex; }
+      .stats { grid-template-columns: 1fr; }
+      .stat + .stat {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+      }
+      .stat { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; }
+      .hero h1 { max-width: 18ch; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+      .footer-right { align-items: flex-start; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .products .reveal { transition-delay: 0s; }
+      .rise { animation: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
+  <noscript>
+    <style>.reveal { opacity: 1; transform: none; }</style>
+  </noscript>
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5CBX4JR"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5CBX4JR"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <div class="diamond"></div>
-    <span>ztostart</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#products">Products</a></li>
-    <li><a href="#contact" class="btn-nav">Contact Us</a></li>
-  </ul>
-  <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- MOBILE MENU -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#products" onclick="closeMobileMenu()">Products</a>
-  <a href="#contact" onclick="closeMobileMenu()" style="color: var(--accent-green); font-weight:700;">Contact Us</a>
-</div>
-
-<!-- HERO -->
-<section id="hero" style="position:relative; padding-left:2rem; padding-right:2rem;">
-  <div class="glow-dot" style="width:600px;height:600px;top:-150px;right:-200px;opacity:0.6;"></div>
-
-  <div class="hero-badge fade-in">
-    <div class="dot"></div>
-    Ready for you to use
-  </div>
-
-  <h1 class="hero-title fade-in" style="transition-delay:0.08s;">
-    We build tools that<br/><span class="highlight">start things moving.</span>
-  </h1>
-
-  <p class="hero-sub fade-in" style="transition-delay:0.16s;">
-    ztostart is a lean tech studio crafting focused, no-fluff software products that solve real problems — fast, clean, and built to last.
-  </p>
-
-  <div class="hero-cta fade-in" style="transition-delay:0.24s;">
-    <a href="#products" class="btn-primary">
-      Explore Products
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-
-  <div class="hero-stats fade-in" style="transition-delay:0.32s;">
-    <div class="stat-item">
-      <span class="stat-num" id="counter1">0</span>
-      <span class="stat-label">Products Shipped</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num" id="counter2">0</span>
-      <span class="stat-label">Active Users</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-num" id="counter3">0</span>
-      <span class="stat-label">Countries Reached</span>
-    </div>
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- PRODUCTS -->
-<section id="products">
-  <p class="section-label fade-in">What We've Built</p>
-  <h2 class="section-title fade-in" style="transition-delay:0.06s;">Our Products</h2>
-  <p class="section-sub fade-in" style="transition-delay:0.12s;">
-    Each product is purpose-built — focused on doing one thing extremely well.
-  </p>
-
-  <div class="products-grid">
-
-    <!-- BudgetingReady -->
-    <div class="product-card fade-in" style="--accent-color: var(--accent-green); transition-delay:0.1s;">
-      <div class="product-icon" style="background: rgba(0,229,160,0.1);">💰</div>
-      <div>
-        <div class="product-name">BudgetingReady</div>
-        <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.07em; margin-top:2px;">Monthly Planner</div>
-      </div>
-      <p class="product-desc">
-        A powerful monthly budget planner with income tracking, bill management, debt payoff tools, and visual spending breakdowns — all in your browser. No accounts, no cloud, no nonsense.
-      </p>
-      <a href="https://br.ztostart.com" class="product-more">Learn more</a>
-      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-        <span class="product-tag">✓ Live</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);">Browser-based · Privacy-first</span>
-      </div>
-      <a href="https://shakil95ahmed.github.io/br-online/" class="product-link">
-        Open App - Try Online
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  <!-- NAV -->
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a href="#hero" class="brand">
+        <img src="logo.png" alt="ZtoStart" class="brand-logo" width="106" height="34" />
       </a>
-    </div>
-
-    <!-- Tournament Manager -->
-    <div class="product-card fade-in" style="--accent-color: var(--accent-blue); transition-delay:0.18s;">
-      <div class="product-icon" style="background: rgba(77,159,255,0.1);">🏸</div>
-      <div>
-        <div class="product-name">Tournament Manager</div>
-        <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.07em; margin-top:2px;">Badminton &amp; Pickleball</div>
-      </div>
-      <p class="product-desc">
-        A free, browser-based badminton and pickleball tournament manager. Run your draws, schedule matches, and track results — right from your browser.
-      </p>
-      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-        <span class="product-tag">✓ Live</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);">Browser-based · Free</span>
-      </div>
-      <a href="https://shakil95ahmed.github.io/tournament-manager/" class="product-link">
-        Open App - Try Online
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <!-- Sports Arena Booking -->
-    <div class="product-card fade-in" style="--accent-color: var(--accent-orange); transition-delay:0.26s;">
-      <div class="product-icon" style="background: rgba(255,123,58,0.1);">🏟️</div>
-      <div>
-        <div class="product-name">Sports Arena Booking</div>
-        <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.07em; margin-top:2px;">Arena Booking Manager</div>
-      </div>
-      <p class="product-desc">
-        An online sports arena booking management web app. Take bookings, accept payments, and manage everything — courts, schedules, and customers — from one dashboard.
-      </p>
-      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-        <span class="product-tag">✓ Live</span>
-        <span style="font-size:0.75rem; color:var(--text-muted);">Web-based · Dashboard</span>
-      </div>
-      <a href="https://ib.ztostart.com" class="product-link">
-        Open App - Try
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-
-    <!-- Coming Soon -->
-    <div class="product-card fade-in" style="--accent-color: var(--border); transition-delay:0.34s; justify-content:center; align-items:center; min-height:250px;">
-      <div aria-hidden="true" style="position:absolute; inset:2rem; display:flex; flex-direction:column; gap:0.75rem; filter:blur(5px); opacity:0.4; pointer-events:none;">
-        <div style="width:48px; height:48px; border-radius:12px; background:var(--bg-card2);"></div>
-        <div style="height:14px; width:60%; border-radius:6px; background:var(--bg-card2);"></div>
-        <div style="height:10px; width:100%; border-radius:6px; background:var(--bg-card2);"></div>
-        <div style="height:10px; width:88%; border-radius:6px; background:var(--bg-card2);"></div>
-        <div style="height:10px; width:70%; border-radius:6px; background:var(--bg-card2);"></div>
-      </div>
-      <span style="position:relative; font-size:0.95rem; font-weight:700; letter-spacing:0.02em; color:var(--text-muted); text-align:center;">Coming soon…</span>
-    </div>
-
-  </div>
-</section>
-
-<hr class="divider" />
-
-<!-- CONTACT / CTA -->
-<section id="contact">
-  <div class="cta-box fade-in">
-    <p class="section-label" style="text-align:center;">Get In Touch</p>
-    <h2 class="cta-title">Let's build something<br/><span style="color:var(--accent-green);">great together.</span></h2>
-    <p class="cta-sub">Have an idea, a question, or just want to say hi? We read every message. Send an email contact@ztostart.com</p>
-
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/xaqkpvkd"
-  method="POST">
-      <input type="text" class="form-input" placeholder="Your name" id="nameInput" required />
-      <input type="email" class="form-input" placeholder="Your email" id="emailInput" required />
-      <textarea class="form-input" placeholder="Your message…" id="msgInput" required></textarea>
-      <button type="submit" class="btn-primary" style="justify-content:center; font-size:0.9rem;">
-        Send Message
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+      <ul class="nav-links">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+      </ul>
+      <button class="menu-btn" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
       </button>
-    </form>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#products" onclick="closeMobileMenu()">Products</a>
+    <a href="#contact" onclick="closeMobileMenu()">Contact Us</a>
   </div>
-</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">
-    <div class="diamond"></div>
-    <span style="font-weight:700; font-size:0.95rem;">ZtoStart</span>
-    <span class="footer-text">— Building from your needs</span>
-  </div>
-  <div class="footer-links">
-    <a href="https://www.facebook.com/profile.php?id=61596507998218" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Follow ztostart on Facebook" title="Facebook">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
-    </a>
-  </div>
-  <p class="footer-text">© 2026 ZtoStart. All rights reserved.</p>
-</footer>
+  <main id="main">
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="wrap">
+        <h1 class="rise">We build tools that<br />start things moving.</h1>
 
-<!-- TOAST -->
-<div id="toast">✓ Message sent — we'll be in touch soon!</div>
+        <p class="hero-sub rise rise-1">
+          ztostart is a lean tech studio crafting focused, no-fluff software products that solve real problems — fast, clean, and built to last.
+        </p>
 
-<script>
-  // ── Hamburger ──
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const mobileMenu   = document.getElementById('mobileMenu');
-  hamburgerBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('open');
-  });
-  function closeMobileMenu() { mobileMenu.classList.remove('open'); }
+        <div class="hero-actions rise rise-2">
+          <a href="#products" class="btn">
+            Explore Products
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
 
-  // ── Intersection Observer (fade-in) ──
-  const fadeEls = document.querySelectorAll('.fade-in');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); }
+        <div class="stats rise rise-3" aria-label="Studio at a glance">
+          <div class="stat">
+            <span class="stat-num" id="counter1">3+</span>
+            <span class="stat-label">Products Shipped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="counter2">500+</span>
+            <span class="stat-label">Active Users</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="counter3">12+</span>
+            <span class="stat-label">Countries Reached</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="section-label">What We've Built</p>
+            <h2 class="section-title">Our Products</h2>
+          </div>
+          <p class="section-sub">
+            Each product is purpose-built — focused on doing one thing extremely well.
+          </p>
+        </div>
+
+        <div class="products">
+          <!-- BudgetingReady -->
+          <article class="product reveal">
+            <div class="product-top">
+              <span class="monogram monogram-emoji" aria-hidden="true">💰</span>
+              <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="product-name">BudgetingReady</h3>
+            <p class="product-kind">Monthly Planner</p>
+            <p class="product-desc">
+              A powerful monthly budget planner with income tracking, bill management, debt payoff tools, and visual spending breakdowns — all in your browser. No accounts, no cloud, no nonsense.
+            </p>
+            <a href="https://br.ztostart.com" class="product-more">Learn more</a>
+            <div class="product-foot">
+              <p class="product-meta">Browser-based · Privacy-first</p>
+              <div class="product-links">
+                <a href="https://shakil95ahmed.github.io/br-online/" class="product-link">
+                  Open App - Try Online
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tournament Manager -->
+          <article class="product reveal">
+            <div class="product-top">
+              <span class="monogram" aria-hidden="true">TM</span>
+              <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="product-name">Tournament Manager</h3>
+            <p class="product-kind">Badminton &amp; Pickleball</p>
+            <p class="product-desc">
+              A free, browser-based badminton and pickleball tournament manager. Run your draws, schedule matches, and track results — right from your browser.
+            </p>
+            <div class="product-foot">
+              <p class="product-meta">Browser-based · Free</p>
+              <div class="product-links">
+                <a href="https://shakil95ahmed.github.io/tournament-manager/" class="product-link">
+                  Open App - Try Online
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sports Arena Booking -->
+          <article class="product reveal">
+            <div class="product-top">
+              <span class="monogram" aria-hidden="true">SA</span>
+              <span class="status"><span class="dot" aria-hidden="true"></span>Live</span>
+            </div>
+            <h3 class="product-name">Sports Arena Booking</h3>
+            <p class="product-kind">Arena Booking Manager</p>
+            <p class="product-desc">
+              An online sports arena booking management web app. Take bookings, accept payments, and manage everything — courts, schedules, and customers — from one dashboard.
+            </p>
+            <div class="product-foot">
+              <p class="product-meta">Web-based · Dashboard</p>
+              <div class="product-links">
+                <a href="https://ib.ztostart.com" class="product-link">
+                  Open App - Try
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Coming Soon -->
+          <article class="product product-soon reveal" aria-label="Coming soon">
+            <div class="soon-art" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="soon-label">Coming soon...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <p class="section-label">Get In Touch</p>
+            <h2>Let's build something <span class="accent">great together.</span></h2>
+            <p>Have an idea, a question, or just want to say hi? We read every message. Send an email to <a href="mailto:contact@ztostart.com" class="contact-email">contact@ztostart.com</a>.</p>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xaqkpvkd" method="POST">
+            <div class="field">
+              <label for="nameInput">Name</label>
+              <input type="text" id="nameInput" name="name" placeholder="Your name" autocomplete="name" required />
+            </div>
+            <div class="field">
+              <label for="emailInput">Email</label>
+              <input type="email" id="emailInput" name="email" placeholder="Your email" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="msgInput">Message</label>
+              <textarea id="msgInput" name="message" placeholder="Your message…" required></textarea>
+            </div>
+            <button type="submit" class="btn">
+              Send Message
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="ZtoStart" class="footer-logo" width="81" height="26" />
+          <span class="footer-tag">— Build What Matters</span>
+        </div>
+        <div class="footer-right">
+          <nav class="footer-links" aria-label="Footer">
+            <a href="#products">Products</a>
+            <a href="#contact">Contact</a>
+            <a href="https://www.facebook.com/profile.php?id=61596507998218" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Follow ztostart on Facebook" title="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+            </a>
+          </nav>
+          <p class="footer-legal">© 2026 ZtoStart. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite">✓ Message sent — we'll be in touch soon!</div>
+
+  <script>
+    // ── Mobile menu ──
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('open', open);
+      hamburgerBtn.setAttribute('aria-expanded', String(open));
+      hamburgerBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    hamburgerBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
+    function closeMobileMenu() { setMenu(false); }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── Reveal on scroll ──
+    const revealEls = document.querySelectorAll('.reveal');
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealEls.forEach(el => revealObserver.observe(el));
+    }
+
+    // ── Contact form ──
+    const contactForm = document.getElementById('contactForm');
+    const toast = document.getElementById('toast');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const msg = document.getElementById('msgInput').value.trim();
+      if (!name || !email || !msg) return;
+
+      toast.classList.add('show');
+      contactForm.reset();
+      setTimeout(() => toast.classList.remove('show'), 3500);
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  fadeEls.forEach(el => observer.observe(el));
 
-  // ── Animated counters ──
-  function animateCounter(el, target, suffix, duration) {
-    let start = null;
-    const step = (ts) => {
-      if (!start) start = ts;
-      const progress = Math.min((ts - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(eased * target) + suffix;
-      if (progress < 1) requestAnimationFrame(step);
+    // ── Active section in nav ──
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    const markActive = () => {
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+      });
+      navLinks.forEach(a => {
+        a.setAttribute('aria-current', a.getAttribute('href') === '#' + current ? 'true' : 'false');
+      });
     };
-    requestAnimationFrame(step);
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        animateCounter(document.getElementById('counter1'), 3,  '+', 1000);
-        animateCounter(document.getElementById('counter2'), 500, '+', 1400);
-        animateCounter(document.getElementById('counter3'), 12,  '+', 1200);
-        counterObserver.disconnect();
-      }
-    });
-  }, { threshold: 0.5 });
-  counterObserver.observe(document.getElementById('counter1'));
-
-  // ── Contact form ──
-  const contactForm = document.getElementById('contactForm');
-  const toast       = document.getElementById('toast');
-
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name  = document.getElementById('nameInput').value.trim();
-    const email = document.getElementById('emailInput').value.trim();
-    const msg   = document.getElementById('msgInput').value.trim();
-    if (!name || !email || !msg) return;
-
-    // Simulate send
-    toast.classList.add('show');
-    contactForm.reset();
-    setTimeout(() => toast.classList.remove('show'), 3500);
-  });
-
-  // ── Smooth active nav highlight ──
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-links a');
-
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === '#' + current
-        ? 'var(--text-primary)'
-        : '';
-    });
-  });
-</script>
+    window.addEventListener('scroll', markActive, { passive: true });
+    markActive();
+  </script>
 </body>
 </html>
