@@ -449,6 +449,16 @@
     }
     .field textarea { resize: vertical; min-height: 118px; }
     .contact-form .btn { width: 100%; margin-top: 4px; }
+    .contact-form .btn:disabled { opacity: 0.7; cursor: progress; }
+    .form-error {
+      font-size: 0.82rem; line-height: 1.5;
+      color: #8f3a2f;
+    }
+    .hp {
+      position: absolute; left: -9999px;
+      width: 1px; height: 1px; opacity: 0;
+      pointer-events: none;
+    }
 
     /* ── Footer ── */
     .site-footer {
@@ -719,10 +729,12 @@
               <label for="msgInput">Message</label>
               <textarea id="msgInput" name="message" placeholder="Your message…" required></textarea>
             </div>
+            <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
             <button type="submit" class="btn">
-              Send Message
+              <span id="submitLabel">Send Message</span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z"/></svg>
             </button>
+            <p class="form-error" id="formError" role="alert" hidden></p>
           </form>
         </div>
       </div>
@@ -781,20 +793,58 @@
       revealEls.forEach(el => revealObserver.observe(el));
     }
 
-    // ── Contact form ──
+    // ── Contact form (Formspree AJAX) ──
     const contactForm = document.getElementById('contactForm');
     const toast = document.getElementById('toast');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const submitLabel = document.getElementById('submitLabel');
+    const formError = document.getElementById('formError');
 
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('nameInput').value.trim();
-      const email = document.getElementById('emailInput').value.trim();
-      const msg = document.getElementById('msgInput').value.trim();
-      if (!name || !email || !msg) return;
+      formError.hidden = true;
+      submitBtn.disabled = true;
+      submitLabel.textContent = 'Sending…';
 
-      toast.classList.add('show');
-      contactForm.reset();
-      setTimeout(() => toast.classList.remove('show'), 3500);
+      try {
+        const res = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+
+        if (res.ok) {
+          contactForm.reset();
+          toast.classList.add('show');
+          setTimeout(() => toast.classList.remove('show'), 4000);
+          return;
+        }
+
+        let message = 'Something went wrong. Please try again or email contact@ztostart.com.';
+        try {
+          const data = await res.json();
+          if (Array.isArray(data.errors) && data.errors.length) {
+            message = data.errors.map(err => err.message).join(' ');
+          } else if (data.error) {
+            message = data.error;
+          }
+        } catch (parseErr) { /* keep the default message */ }
+
+        // Formspree blocks AJAX while reCAPTCHA is enabled: fall back to a native POST
+        if (res.status === 403 && /recaptcha|custom key/i.test(message)) {
+          contactForm.submit();
+          return;
+        }
+
+        formError.textContent = message;
+        formError.hidden = false;
+      } catch (netErr) {
+        formError.textContent = 'Network error — check your connection and try again, or email contact@ztostart.com.';
+        formError.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = 'Send Message';
+      }
     });
 
     // ── Active section in nav ──
